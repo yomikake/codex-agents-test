@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ランダム背景チェンジャー</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: #f5f5f5;
+        transition: background-color 250ms ease;
+      }
+      main {
+        text-align: center;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(20px, 3vw, 28px);
+        letter-spacing: 0.02em;
+      }
+      button {
+        appearance: none;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        background: #111;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        transition: transform 120ms ease, box-shadow 120ms ease;
+      }
+      button:active {
+        transform: translateY(1px) scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>背景色をランダムに変更</h1>
+      <button id="change">色を変える</button>
+    </main>
+    <script>
+      const button = document.getElementById("change");
+
+      function randomColor() {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      button.addEventListener("click", () => {
+        document.body.style.backgroundColor = randomColor();
+      });
+    </script>
+  </body>
+</html>
